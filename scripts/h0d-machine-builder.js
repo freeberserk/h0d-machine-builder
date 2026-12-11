@@ -1457,10 +1457,7 @@ async function upsertPackItem(pack, data, mode, template, props) {
   }
   if (mode === "skip") return "skipped";
   if (mode === "replace") {
-    await existing.delete();
-    const [created] = await Item.implementation.createDocuments([data], {pack:pack.collection});
-    await forceItemTemplateAndProps(created, template, props);
-    return "replaced";
+    throw new Error("H0D P0 : remplacement destructeur d'un Item de bibliothèque existant suspendu ; utiliser Ignorer ou une mise à jour contrôlée.");
   }
 
   // Update : l'image personnalisée n'est jamais touchée.
@@ -1990,30 +1987,27 @@ async function assembleMachineOne(machineKey, mode="update") {
     );
   }
 
+  // H0D-01B P0 : ne jamais supprimer ou reconstruire un Actor existant avant
+  // une maintenance vérifiable. Refus conservatoire jusqu'au chantier H0D-06.
+  const aliases = machineKeyAliases(machineKey);
+  const findExisting = () => Array.from(game.actors ?? []).find(a => aliases.includes(a.getFlag(MODULE_ID,"machineKey")) && a.getFlag(MODULE_ID,"blueprint") === true);
+  const existing = findExisting();
+  if (existing && mode === "skip") return {action:"skipped", actor:existing};
+  if (existing) throw new Error("H0D P0 : assemblage destructeur suspendu pour un Actor existant ; utiliser Ignorer ou une maintenance ciblée.");
+
   // Synchronise d'abord la bibliothèque : stats à jour, images personnalisées conservées.
   await generateLibraryOne(machineKey, "update");
 
   const rootFolder = await ensureWorldActorFolder(WORLD_MACHINE_FOLDER);
   const threatFolder = await ensureWorldActorFolder(threatFolderName(machine), rootFolder.id);
 
-  const aliases = machineKeyAliases(machineKey);
-  let actor = Array.from(game.actors ?? []).find(a => aliases.includes(a.getFlag(MODULE_ID,"machineKey")) && a.getFlag(MODULE_ID,"blueprint") === true);
-
-  if (actor && mode === "skip") return {action:"skipped", actor};
-  if (actor && mode === "replace") {
-    await actor.delete();
-    actor = null;
-  }
-
-  const wasExisting = !!actor;
-  if (!actor) {
-    const [created] = await Actor.implementation.createDocuments([actorDataFromTemplate(machineTemplate, machineKey, machine, threatFolder.id)]);
-    actor = created;
-    await actor.setFlag(MODULE_ID, "machineKey", machineKey);
-  } else {
-    const generatedItems = Array.from(actor.items ?? []).filter(i => aliases.includes(i.getFlag(MODULE_ID,"machineKey")) && i.getFlag(MODULE_ID,"generated") === true);
-    if (generatedItems.length) await actor.deleteEmbeddedDocuments("Item", generatedItems.map(i => i.id));
-  }
+  // Relecture après les attentes asynchrones. Ceci n'est pas un verrou multijoueur.
+  const appeared = findExisting();
+  if (appeared && mode === "skip") return {action:"skipped", actor:appeared};
+  if (appeared) throw new Error("H0D P0 : un Actor correspondant est apparu pendant la préparation ; relancer après contrôle MJ.");
+  const wasExisting = false;
+  const [actor] = await Actor.implementation.createDocuments([actorDataFromTemplate(machineTemplate, machineKey, machine, threatFolder.id)]);
+  await actor.setFlag(MODULE_ID, "machineKey", machineKey);
 
   // Important : template d'abord, valeurs ensuite. Cela évite que CSB remette les valeurs
   // par défaut du template après la création/migration de l'Actor.

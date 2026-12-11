@@ -13,3 +13,19 @@ assert.match(source,/<select name="mode">\s*<option value="skip">/,"safe default
 assert.match(source,/finally\{/,"button re-enables on success/failure");
 assert.match(source,/DialogV2\.confirm\(\{/,"destructive actions need confirmation");
 console.log("OK: h0d-machine-builder stays open for repeated generation with guarded destructive actions.");
+
+// H0D-01B: execute the real functions with minimal mocked read-only dependencies.
+const {runInNewContext}=await import("node:vm");
+const extract=(name)=>{const start=source.indexOf("async function "+name+"(");assert.ok(start>=0);const end=source.indexOf("\n}\n",start);assert.ok(end>start);return source.slice(start,end+2);};
+let writes=0;
+const actor={getFlag:(_m,k)=>k==="machineKey"?"x":k==="blueprint",delete(){writes++;throw Error("unexpected delete");},deleteEmbeddedDocuments(){writes++;throw Error("unexpected delete items");}};
+const context={MACHINES:{x:{label:"X"}},assertMachineReadyForActor(){},findMachineTemplate:()=>({}),machineKeyAliases:k=>[k],MODULE_ID:"test",game:{actors:[actor]},generateLibraryOne(){writes++;throw Error("unexpected library write");}};
+const assemble=runInNewContext(extract("assembleMachineOne")+"\nassembleMachineOne",context);
+assert.equal((await assemble("x","skip")).actor,actor);
+for(const mode of ["replace","update"])await assert.rejects(assemble("x",mode),/H0D P0/);
+assert.equal(writes,0);
+const packItem={name:"part",getFlag:(_m,k)=>k==="machineKey"?"x":"piece",delete(){writes++;throw Error("unexpected delete");}};
+const upsert=runInNewContext(extract("upsertPackItem")+"\nupsertPackItem",context);
+const pack={getDocuments:async()=>[packItem]};const data={name:"part",flags:{test:{machineKey:"x",kind:"piece"}}};
+assert.equal(await upsert(pack,data,"skip",{},{}),"skipped");await assert.rejects(upsert(pack,data,"replace",{},{}),/H0D P0/);assert.equal(writes,0);
+console.log("OK P0: existing Actor and pack Item protected before destructive writes.");
