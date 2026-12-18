@@ -3,7 +3,7 @@ import { THREAT4_MACHINES } from "./h0d-threat4.js";
 import { THREAT5_MACHINES } from "./h0d-threat5.js";
 import { THREAT6_MACHINES } from "./h0d-threat6.js";
 const MODULE_ID = "h0d-machine-builder";
-const VERSION = "0.14.0";
+const VERSION = "0.14.1";
 const COMPONENT_PACK_LABEL = "H0D — Composants Machines";
 const WORLD_MACHINE_FOLDER = "H0D — Machines assemblées";
 
@@ -2315,3 +2315,4 @@ Hooks.once("ready", async () => {
   await ensureLauncherMacro();
   if (game.user.isGM) console.log(`${MODULE_ID} | v${VERSION} prêt`);
 });
+

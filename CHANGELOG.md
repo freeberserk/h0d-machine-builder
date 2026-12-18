@@ -1,3 +1,10 @@
+## 0.14.1 — Dent de Scie mi-blanche (M4 renforcée)
+
+- Nouveau profil canon `sawtooth-mi-blanche`, distinct de `sawtooth-wild` : 32 + 50 = 82 PV, DEF intacte 13, dix composants, six actions, token 2×2.
+- Capteur +4 PER (base +1), deux plaques frontales indépendantes, module de surcadence sous-ventral.
+- Surcadence 18 m 1/scène, modification du bond uniquement ; effets conditionnels en description pour arbitrage MJ, aucune attaque gratuite.
+- Tests de données et de génération ; aucun Actor existant modifié automatiquement.
+
 ## 0.14.0 — Menace 6 : remplacement complet par les fiches canoniques
 
 - 5 clés M6 remplacées par les clés canoniques `-m6`, 5 Actors désormais assemblables, 45 pièces destructibles / 25 attaques/capacités.
@@ -217,3 +224,4 @@
 - Menace 1 complète.
 - Bibliothèque automatique de pièces et attaques.
 - Assemblage automatique des machines avec leurs Items embarqués.
+

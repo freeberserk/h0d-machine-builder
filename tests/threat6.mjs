@@ -7,7 +7,7 @@ const machines=new Function(raw.replace("export const THREAT6_MACHINES =","const
   "\nreturn THREAT6_MACHINES;")();
 const names=["shell-walker-m6","bellowback-feu-sauvage-m6",
   "bellowback-glace-sauvage-m6","ravageur-blanc-m6","corrupteur-faro-m6"];
-assert.equal(module.version,"0.14.0");
+assert.ok(js.includes(`const VERSION = "${module.version}"`));
 assert.deepEqual(Object.keys(machines),names);
 const expected={
   "shell-walker-m6":{name:"Shell-Walker blindé",body:42,pieces:98,pv:140,def:13,atk:8,init:2,speed:9,fort:9,ref:3,will:4,per:7,scan:15,hack:21,size:2,nParts:7,nActions:4},
@@ -160,3 +160,4 @@ assert.deepEqual(compute("bellowback-feu-sauvage-m6",machines["bellowback-feu-sa
 assert.deepEqual(compute(rav,machines[rav]),{total:7,base:3,range:45});
 assert.deepEqual(compute(faro,machines[faro]),{total:7,base:7,range:45});
 console.log("M6 canon : 5 Actors, 45 pièces, 25 actions, PV, DEF, tokens, rarités, Faro, PER et alias historiques OK");
+

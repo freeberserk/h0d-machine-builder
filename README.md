@@ -1,3 +1,7 @@
+## v0.14.1 — Dent de Scie mi-blanche
+
+Nouveau profil M4 renforcée : `sawtooth-mi-blanche`, 82 PV (32 corps + 50 composants), DEF 13 (10 + 3 protections), ATQ +6, initiative +5, PER +5 à 30 m, piratage DD19, token 2×2. La Dent de Scie sauvage demeure inchangée. Les dix pièces et six actions sont générables ; la surcadence modifie seulement la portée du bond, une fois par scène (arbitrage MJ). Le visuel est référencé dans H0D Visuels par la même clé.
+
 ## v0.14.0 — Menace 6 canonique du 19 novembre 2026
 
 Remplacement intégral du lot M6 synthétique par le dossier validé `Bestiaire_Machines_Menace_6_Fiches_Foundry(2).pdf` (13 pages). Les **cinq Actors** sont maintenant assemblables, avec **45 composants destructibles** et **25 attaques ou capacités**.
@@ -322,3 +326,4 @@ L'action **Synchroniser champs manquants (non destructif)** remet à niveau les 
 Elle met à jour la bibliothèque **H0D — Composants Machines**, retrouve les Items embarqués générés par `machineKey + kind + nom`, puis ajoute uniquement les propriétés absentes. Les PV actuels, états de pièces, marquages et compteurs déjà présents sont conservés.
 
 Les nouvelles générations écrivent aussi explicitement les champs optionnels qui créaient les warnings de l'audit 1.5.3 : explosion, effets de détachement/destruction et tirs.
+

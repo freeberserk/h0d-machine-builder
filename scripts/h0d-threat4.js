@@ -47,6 +47,30 @@ const threat4 = {
  attack("Poursuite brutale","2d6+2","Rejoint une cible isolée.","Speciale",12,2,"Ligne 12 m","Autre"),
  attack("Rugissement prédateur","0","Volonté DD15 ; échec : -2 prochaine action agressive, scène intimidante.","Speciale",9,3,"Proches","Sonique")
  ]),
+ "sawtooth-mi-blanche": {
+  ...A("Dent de Scie mi-blanche","Sawtooth","Mi-blanche","Prédateur agressif / séparation de groupe","Moyenne",32,50,5,12,6,5,19,"Non précisé","HELIOS / ELYSIUM",
+   "Poursuit et isole les cibles ; agressivité anormale. Bond 15 m ; surcadence 18 m, 1 fois par scène.",[
+   P("Mâchoire prédatrice","Tête",7,"Morsure prédatrice réduite à 1d6.","Structure",{def:13,detachable:false}),
+   P("Capteur frontal","Tête",4,"Perception -4 (de +5 à +1) ; détection des proies isolées dégradée.","Capteur",{def:13,malusPerception:-4}),
+   P("Griffe gauche","Patte avant G",5,"Une griffe détruite : lacération 1d8+1 ; deux : lacération impossible.","Structure",{def:13}),
+   P("Griffe droite","Patte avant D",5,"Une griffe détruite : lacération 1d8+1 ; deux : lacération impossible.","Structure",{def:13}),
+   {...shockBattery("Batterie dorsale","Dos"),def:13},
+   P("Queue stabilisatrice","Arrière",4,"Réflexes -1 ; bonds et virages moins précis.","Mobilite",{def:13,detachable:false}),
+   P("Plaque blanche frontale G","Avant gauche",3,"Perte de +1 DEF. Plaque strictement frontale.","Blindage",{def:13,bonusDef:1}),
+   P("Plaque blanche frontale D","Avant droit",3,"Perte de +1 DEF. Plaque strictement frontale.","Blindage",{def:13,bonusDef:1}),
+   P("Châssis prédateur","Corps",6,"Perte de +1 DEF ; vitesse -3 m ; portée des bonds -3 m.","Structure",{def:13,bonusDef:1,detachable:false,malusSpeed:-3}),
+   P("Module de surcadence blanc","Sous-ventre / module ventral",8,"Surcadence impossible ; le bond ordinaire reste possible.","Autre",{def:13,detachable:false})
+  ],[
+   W("Morsure prédatrice","1d10+2","Mâchoire fonctionnelle : dégâts normaux ; détruite : morsure 1d6.",{type:"Morsure",dmgType:"Perforant",attackOrDC:"+6"}),
+   W("Lacération des griffes","1d10+1","Deux griffes intactes : 1d10+1 ; une détruite : 1d8+1 ; deux détruites : impossible.",{type:"Griffes",dmgType:"Tranchant",attackOrDC:"+6"}),
+   {...attack("Bond de chasse","2d8","Bond 15 m ; Réflexes DD15 : chute ou repoussé de 1,5 m. Si le châssis est détruit, portée des bonds -3 m.","Speciale",15,2,"Bond 15 m","Autre"),attackOrDC:"+6 ; Réflexes DD15"},
+   {...attack("Poursuite brutale","2d6+2","Traverse une zone courte pour rejoindre une cible isolée.","Speciale",12,2,"Ligne 12 m","Autre"),attackOrDC:"+6"},
+   {...attack("Rugissement prédateur","0","Volonté DD15 ; échec : -2 à la prochaine action agressive des humanoïdes concernés, si scène intimidante.","Speciale",9,3,"9 m","Sonique"),attackOrDC:"Volonté DD15"},
+   attack("Surcadence blanche","0","1 fois par scène. Module de surcadence intact requis. Modifie le Bond de chasse : 18 m au lieu de 15 m, sans dégâts supplémentaires ni attaque gratuite ; ne contourne pas la recharge normale de 2 rounds du bond. Châssis détruit : portée -3 m.","Speciale",18,0,"Modification du bond à 18 m","Autre","Autre","Modification uniquement ; suivi 1/scène et conditions à arbitrer par le MJ.")
+  ],"A blessé le Scrapper du rite ; intervient pour séparer l’expédition près de SIGMA. Deux plaques blanches strictement frontales, aucune dorsale ; module de surcadence fixe sous le ventre. Effets conditionnels et surcadence : arbitrage MJ si non automatisés.","HELIOS, partiellement modifiée par ELYSIUM"),
+  provisional:false, importReady:true, validation:"valide",
+  provenance:"Dent_de_Scie_Mi_Blanche_M4_Renforcee_Fiche_Complete_Builder_2026-12-18(1).pdf · Canon MJ 18 décembre 2026"
+ },
  "charger-wild": A("Charger","Charger","Sauvage","Charge / bélier","Moyenne",34,40,4,12,7,5,18,"Aucun","HELIOS / faune machine",
  "Bélier montagne : charge en pente, rochers et terrain modérément difficile ; terrain très difficile : 12 m.",[
  P("Corne gauche","Tête gauche",5,"Charge perforante réduite si une corne détruite."),
@@ -142,4 +166,10 @@ const threat4 = {
  ],"BERSERK : fin de chaque tour : 3 dégâts internes ignorant la DEF ; dès le 3e tour : -1 DEF supplémentaire ; dès le 4e : une pièce aléatoire ou abîmée subit 1d6. Module détruit pendant Berserk : arrêt immédiat, 1d6 internes, plus de bonus, comportement instable 1d6 en début de tour. Batterie détruite normalement : 1d6 internes, perte d'impulsion.",
  "ELYSIUM — machine originale")
 };
+// Valeurs explicites de la variante validée (les six autres M4 restent inchangées).
+Object.assign(threat4["sawtooth-mi-blanche"].actor,{
+ tokenSize:2, perception:{total:5,range:30},
+ focus:"Scan DD13 : deux plaques frontales, batterie dorsale, capteur frontal et module de surcadence sous-ventral."
+});
 export const THREAT4_MACHINES = threat4;
+
